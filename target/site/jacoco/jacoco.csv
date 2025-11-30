@@ -1,0 +1,6 @@
+GROUP,PACKAGE,CLASS,INSTRUCTION_MISSED,INSTRUCTION_COVERED,BRANCH_MISSED,BRANCH_COVERED,LINE_MISSED,LINE_COVERED,COMPLEXITY_MISSED,COMPLEXITY_COVERED,METHOD_MISSED,METHOD_COVERED
+bank-application,bankAccountApp,BankAccount,244,143,6,8,59,42,16,12,13,8
+bank-application,bankAccountApp,ACHServiceImpl,7,0,0,0,3,0,3,0,3,0
+bank-application,bankAccountApp,Bank,346,0,36,0,88,0,32,0,14,0
+bank-application,bankAccountApp,BankAccountApp,432,0,74,0,134,0,39,0,2,0
+bank-application,bankAccountApp,Person,191,65,20,2,61,18,31,3,20,3

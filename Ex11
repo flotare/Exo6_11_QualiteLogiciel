@@ -1,0 +1,50 @@
+Réponse à l’exercice BDD avec Cucumber :
+
+Ajout des dépendances Cucumber
+Dans le fichier pom.xml, j’ai ajouté les dépendances cucumber-java et cucumber-junit en scope test pour permettre l’exécution des scénarios BDD avec Maven.
+
+Création du fichier Feature
+J’ai créé le fichier src/test/resources/features/bank_account_basic.feature contenant le scénario :
+
+Feature: Basic bank account behavior
+  Scenario: A new account has zero balance
+    Given I have a new bank account
+    When I check its balance
+    Then the balance should be 0
+
+
+Ce scénario vérifie qu’un compte nouvellement créé commence avec un solde nul.
+
+Création du Runner Cucumber
+La classe RunBankAccountCucumberTest dans src/test/java/com/imt/mines/bank/bdd sert à exécuter les scénarios Cucumber via JUnit :
+
+@RunWith(Cucumber.class)
+@CucumberOptions(
+    features = "src/test/resources/features",
+    glue = "com.imt.mines.bank.bdd",
+    plugin = { "pretty" }
+)
+public class RunBankAccountCucumberTest {}
+
+
+Création des Step Definitions
+Dans BankAccountBasicSteps.java, j’ai rempli les méthodes pour relier les étapes du scénario à l’API BankAccount :
+
+@Given("I have a new bank account")
+public void i_have_a_new_bank_account() {
+    account = new BankAccount(0, 0, "2025-11-30", null);
+}
+
+@When("I check its balance")
+public void i_check_its_balance() {
+    observedBalance = (int) account.getBalance();
+}
+
+@Then("the balance should be {int}")
+public void the_balance_should_be(Integer expected) {
+    assertEquals(expected.intValue(), observedBalance);
+}
+
+
+Exécution et vérification
+En lançant mvn test, le scénario est exécuté et vérifie que tout nouveau compte bancaire a bien un solde initial de 0. Le test passe avec succès, confirmant que l’implémentation respecte le comportement attendu.

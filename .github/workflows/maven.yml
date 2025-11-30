@@ -1,0 +1,44 @@
+name: Java CI with Maven
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1️⃣ Récupérer le code
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      # 2️⃣ Installer Java 17
+      - name: Set up JDK 17
+        uses: actions/setup-java@v3
+        with:
+          java-version: 17
+          distribution: temurin
+
+      # 3️⃣ Installer Maven (optionnel, Ubuntu a Maven par défaut)
+      - name: Set up Maven
+        uses: s4u/setup-maven@v3
+        with:
+          maven-version: '3.9.3'
+
+      # 4️⃣ Build et test
+      - name: Build with Maven and run tests
+        run: mvn clean test
+
+      # 5️⃣ Package le projet
+      - name: Package with Maven
+        run: mvn package
+
+      # 6️⃣ Sauvegarder target/ comme artifact
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v3
+        with:
+          name: bank-application-target
+          path: target/

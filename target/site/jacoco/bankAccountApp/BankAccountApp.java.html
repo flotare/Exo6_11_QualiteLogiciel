@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BankAccountApp.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">bank-application</a> &gt; <a href="index.source.html" class="el_package">bankAccountApp</a> &gt; <span class="el_source">BankAccountApp.java</span></div><h1>BankAccountApp.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package bankAccountApp;
+
+import java.util.Scanner;
+
+/**
+ *
+ * @author jay
+ */
+<span class="nc" id="L14">public class BankAccountApp {</span>
+
+
+	/**
+	 * @param args the command line arguments
+	 */
+
+	private static final String ERR_ACCOUNT_NOT_FOUND = &quot;Account doesn't exist&quot;;
+	public static void main(String[] args) {
+		// TODO code application logic here
+		// Person accountHolder = null;
+		// BankAccount acc1 = null;
+<span class="nc" id="L26">		String operation = &quot;&quot;;</span>
+<span class="nc" id="L27">		boolean endProgram = false;</span>
+<span class="nc" id="L28">		String options = &quot;&quot;;</span>
+<span class="nc" id="L29">		int number = 0;</span>
+		// double averageBalance = 0;
+<span class="nc" id="L31">		boolean mainmenu = true;</span>
+<span class="nc" id="L32">		boolean notMainMenu = false;</span>
+<span class="nc" id="L33">		boolean newAccountOperations = false;</span>
+<span class="nc" id="L34">		int ifloadaccManager = 0;</span>
+<span class="nc" id="L35">		Scanner scan = new Scanner(System.in);</span>
+<span class="nc" id="L36">		Bank accManager = new Bank();</span>
+<span class="nc" id="L37">		BankAccount bankAccountManager = new BankAccount();</span>
+<span class="nc" id="L38">		String text = &quot;C:\\Users\\jay4k\\Desktop\\stuff\\Bankaccountinfo\\BankAccountinfotext.text&quot;;</span>
+		// accountsLoaded = bankAccountManager.loadFromText(text);
+<span class="nc" id="L40">		accManager.setAccountsLoaded(bankAccountManager.loadFromText(text));</span>
+
+<span class="nc" id="L42">		System.out.println(&quot;Loaded &quot; + accManager.getAccountsLoaded() + &quot; accounts.&quot;);</span>
+
+<span class="nc bnc" id="L44" title="All 2 branches missed.">		while (endProgram == false) {</span>
+<span class="nc bnc" id="L45" title="All 2 branches missed.">			while (mainmenu == true) {</span>
+
+<span class="nc" id="L47">				System.out.println(&quot;To create a new account enter new,  &quot; + &quot;\n&quot;</span>
+						+ &quot;to perform operations in an existing account enter account , &quot; + &quot;\n&quot;
+						+ &quot;To delete an existing account enter delete &quot; + &quot;\n&quot;
+						+ &quot;to diplay the average of all account balances enter Average &quot; + &quot;\n&quot;
+						+ &quot;To display the maximum account balance enter maximum&quot; + &quot;\n&quot;
+						+ &quot;to display the minimum account balance enter minimum&quot; + &quot;\n&quot; + &quot;to quit enter quit&quot;);
+
+<span class="nc" id="L54">				options = scan.next();</span>
+<span class="nc bnc" id="L55" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;new&quot;)) {</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">					if (accManager.getAccountsLoaded() &gt; 0) {</span>
+<span class="nc" id="L57">						ifloadaccManager = 2;</span>
+<span class="nc bnc" id="L58" title="All 2 branches missed.">					} else if (accManager.getAccountsLoaded() == 0) {</span>
+<span class="nc" id="L59">						ifloadaccManager = 0;</span>
+					}
+<span class="nc" id="L61">					notMainMenu = true;</span>
+<span class="nc bnc" id="L62" title="All 2 branches missed.">					while (notMainMenu == true) {</span>
+<span class="nc" id="L63">						System.out.println(</span>
+								&quot;Enter account holder's name, gender, age,weight, height, hair color, eye color, email, &quot;
+										+ &quot; initial amount of money,withdraw limit and date created&quot;);
+<span class="nc" id="L66">						String name = scan.next();</span>
+<span class="nc" id="L67">						char gender = scan.next().charAt(0);</span>
+<span class="nc" id="L68">						int age = scan.nextInt();</span>
+<span class="nc" id="L69">						float weight = scan.nextFloat();</span>
+<span class="nc" id="L70">						float height = scan.nextFloat();</span>
+<span class="nc" id="L71">						String hairColor = scan.next();</span>
+<span class="nc" id="L72">						String eyeColor = scan.next();</span>
+<span class="nc" id="L73">						String email = scan.next();</span>
+<span class="nc" id="L74">						double initMoneyAmount = scan.nextDouble();</span>
+<span class="nc" id="L75">						double withdrawLimit = scan.nextDouble();</span>
+<span class="nc" id="L76">						String dateCreated = scan.next();</span>
+<span class="nc" id="L77">						Person accountHolder = null;</span>
+						try {
+<span class="nc" id="L79">							accountHolder = new Person(name, gender, age, weight, height, hairColor, eyeColor,</span>
+									email);
+<span class="nc" id="L81">						} catch (Exception e) {</span>
+<span class="nc" id="L82">							e.printStackTrace();</span>
+<span class="nc" id="L83">						}</span>
+<span class="nc" id="L84">						BankAccount acc1 = new BankAccount(initMoneyAmount, withdrawLimit, dateCreated, accountHolder);</span>
+
+<span class="nc" id="L86">						accManager.addAccount(acc1, ifloadaccManager);</span>
+<span class="nc" id="L87">						System.out.println(&quot;Your account number is &quot; + acc1.getAccountNumber());</span>
+<span class="nc" id="L88">						newAccountOperations = true;</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">						while (newAccountOperations == true) {</span>
+<span class="nc" id="L90">							System.out.println(&quot;Enter one of these operations:&quot; + &quot;/n&quot;</span>
+									+ &quot; DEPOSIT, WITHDRAW, BALANCE, or MAINMENU &quot;);
+<span class="nc" id="L92">							operation = scan.next();</span>
+
+<span class="nc bnc" id="L94" title="All 2 branches missed.">							if (operation.equalsIgnoreCase(&quot;BALANCE&quot;)) {</span>
+<span class="nc" id="L95">								System.out.println(&quot;Balance is: &quot; + acc1.getBalance());</span>
+							}
+
+<span class="nc bnc" id="L98" title="All 2 branches missed.">							if (operation.equalsIgnoreCase(&quot;DEPOSIT&quot;)) {</span>
+<span class="nc" id="L99">								System.out.println(&quot;Enter an amount to deposit&quot;);</span>
+<span class="nc" id="L100">								double depositAmount = scan.nextDouble();</span>
+<span class="nc" id="L101">								acc1.depositMoney(depositAmount);</span>
+							}
+<span class="nc bnc" id="L103" title="All 2 branches missed.">							if (operation.equalsIgnoreCase(&quot;WITHDRAW&quot;)) {</span>
+<span class="nc" id="L104">								System.out.println(&quot;Enter an amount to withdraw&quot;);</span>
+<span class="nc" id="L105">								double withdrawAmount = scan.nextDouble();</span>
+<span class="nc" id="L106">								boolean success = acc1.withdrawMoney(withdrawAmount);</span>
+<span class="nc bnc" id="L107" title="All 2 branches missed.">								if (success == false) {</span>
+<span class="nc" id="L108">									System.out.println(&quot;Unable to complete transaction&quot;</span>
+											+ &quot; because of insufficient funds or reached&quot; + &quot; withdraw limit. &quot;);
+								}
+							}
+
+<span class="nc bnc" id="L113" title="All 2 branches missed.">							if (operation.equalsIgnoreCase(&quot;MAINMENU&quot;)) {</span>
+<span class="nc" id="L114">								newAccountOperations = false;</span>
+<span class="nc" id="L115">								notMainMenu = false;</span>
+<span class="nc" id="L116">								break;</span>
+							}
+						}
+<span class="nc" id="L119">					}</span>
+				}
+
+<span class="nc bnc" id="L122" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;AVERAGE&quot;)) {</span>
+<span class="nc" id="L123">					System.out.println(&quot;Average of accounts is &quot; + accManager.getAverageBalance());</span>
+				}
+				
+<span class="nc bnc" id="L126" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;MAXIMUM&quot;)) {</span>
+<span class="nc" id="L127">					System.out.println(&quot;The maximum of all accounts is &quot; + accManager.getMaximumBalance());</span>
+				}
+<span class="nc bnc" id="L129" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;minimum&quot;)) {</span>
+<span class="nc" id="L130">					System.out.println(&quot;The minimum of all accounts is &quot; + accManager.getMinimumBalance());</span>
+				}
+<span class="nc bnc" id="L132" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;quit&quot;)) {</span>
+<span class="nc" id="L133">					endProgram = true;</span>
+<span class="nc" id="L134">					mainmenu = false;</span>
+				}
+<span class="nc bnc" id="L136" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;delete&quot;)) {</span>
+<span class="nc" id="L137">					System.out.println(&quot;Enter account number of account to delete&quot;);</span>
+<span class="nc" id="L138">					number = scan.nextInt();</span>
+<span class="nc" id="L139">					BankAccount tmpacc = accManager.findAccount(number);</span>
+<span class="nc bnc" id="L140" title="All 2 branches missed.">					if (tmpacc == null) {</span>
+<span class="nc" id="L141">						System.out.println(ERR_ACCOUNT_NOT_FOUND);</span>
+<span class="nc" id="L142">						break;</span>
+					}
+<span class="nc" id="L144">					accManager.deleteAccount(number);</span>
+				}
+
+<span class="nc bnc" id="L147" title="All 2 branches missed.">				if (options.equalsIgnoreCase(&quot;Account&quot;)) {</span>
+<span class="nc" id="L148">					System.out.println(</span>
+							&quot;Enter one of these operations:&quot; + &quot;/n&quot; + &quot; DEPOSIT, WITHDRAW, BALANCE, MENU or QUIT. &quot;);
+<span class="nc" id="L150">					operation = scan.next();</span>
+<span class="nc bnc" id="L151" title="All 2 branches missed.">					if (operation.equalsIgnoreCase(&quot;BALANCE&quot;)) {</span>
+<span class="nc" id="L152">						System.out.println(&quot;Enter Account Number&quot;);</span>
+<span class="nc" id="L153">						number = scan.nextInt();</span>
+<span class="nc" id="L154">						BankAccount tmpacc = accManager.findAccount(number);</span>
+<span class="nc bnc" id="L155" title="All 2 branches missed.">						if (tmpacc == null) {</span>
+<span class="nc" id="L156">							System.out.println(ERR_ACCOUNT_NOT_FOUND);</span>
+<span class="nc" id="L157">							break;</span>
+						}
+<span class="nc" id="L159">						System.out.println(&quot;Balance is: &quot; + tmpacc.getBalance());</span>
+					}
+
+<span class="nc bnc" id="L162" title="All 2 branches missed.">					if (operation.equalsIgnoreCase(&quot;DEPOSIT&quot;)) {</span>
+<span class="nc" id="L163">						System.out.println(&quot;Enter Account number&quot;);</span>
+<span class="nc" id="L164">						number = scan.nextInt();</span>
+<span class="nc" id="L165">						BankAccount tmpacc = accManager.findAccount(number);</span>
+<span class="nc bnc" id="L166" title="All 2 branches missed.">						if (tmpacc == null) {</span>
+<span class="nc" id="L167">							System.out.println(ERR_ACCOUNT_NOT_FOUND);</span>
+<span class="nc" id="L168">							break;</span>
+						} else {
+<span class="nc" id="L170">							System.out.println(&quot;Enter an amount to deposit&quot;);</span>
+						}
+<span class="nc" id="L172">						double depositAmount = scan.nextDouble();</span>
+<span class="nc" id="L173">						tmpacc.depositMoney(depositAmount);</span>
+					}
+<span class="nc bnc" id="L175" title="All 2 branches missed.">					if (operation.equalsIgnoreCase(&quot;WITHDRAW&quot;)) {</span>
+<span class="nc" id="L176">						System.out.println(&quot;Enter Account number&quot;);</span>
+<span class="nc" id="L177">						number = scan.nextInt();</span>
+<span class="nc" id="L178">						BankAccount tmpacc = accManager.findAccount(number);</span>
+<span class="nc bnc" id="L179" title="All 2 branches missed.">						if (tmpacc == null) {</span>
+<span class="nc" id="L180">							System.out.println(ERR_ACCOUNT_NOT_FOUND);</span>
+<span class="nc" id="L181">							break;</span>
+						} else {
+<span class="nc" id="L183">							System.out.println(&quot;Enter an amount to withdraw&quot;);</span>
+						}
+<span class="nc" id="L185">						double withdrawAmount = scan.nextDouble();</span>
+<span class="nc" id="L186">						boolean success = tmpacc.withdrawMoney(withdrawAmount);</span>
+<span class="nc bnc" id="L187" title="All 2 branches missed.">						if (success == false) {</span>
+<span class="nc" id="L188">							System.out.println(&quot;Unable to complete transaction&quot;</span>
+									+ &quot; because of insufficient funds or reached&quot; + &quot; withdraw limit. &quot;);
+						} else {
+<span class="nc" id="L191">							System.out.println(&quot;Withdraw succeded&quot;);</span>
+						}
+
+					}
+<span class="nc bnc" id="L195" title="All 2 branches missed.">					if (operation.equalsIgnoreCase(&quot;quit&quot;)) {</span>
+<span class="nc" id="L196">						endProgram = true;</span>
+<span class="nc" id="L197">						mainmenu = false;</span>
+					}
+<span class="nc bnc" id="L199" title="All 4 branches missed.">					if (!operation.equalsIgnoreCase(&quot;BALANCE&quot;) &amp;&amp; !operation.equalsIgnoreCase(&quot;DEPOSIT&quot;)</span>
+<span class="nc bnc" id="L200" title="All 4 branches missed.">							&amp;&amp; !operation.equalsIgnoreCase(&quot;WITHDRAW&quot;) &amp;&amp; !operation.equalsIgnoreCase(&quot;QUIT&quot;)</span>
+<span class="nc bnc" id="L201" title="All 4 branches missed.">							&amp;&amp; !operation.equalsIgnoreCase(&quot;MAXIMUM&quot;) &amp;&amp; !operation.equalsIgnoreCase(&quot;MINIMUM&quot;)</span>
+<span class="nc bnc" id="L202" title="All 4 branches missed.">							&amp;&amp; !operation.equalsIgnoreCase(&quot;AVERAGE&quot;) &amp;&amp; !operation.equalsIgnoreCase(&quot;DELETE&quot;)) {</span>
+<span class="nc" id="L203">						System.out.println(&quot;Invalid Command, please try again&quot;);</span>
+					}
+				}
+			}
+		}
+		
+<span class="nc bnc" id="L209" title="All 2 branches missed.">		if (scan != null)</span>
+<span class="nc" id="L210">			scan.close();</span>
+		
+		try {
+<span class="nc" id="L213">			accManager.saveAccounts(accManager);</span>
+<span class="nc" id="L214">		} catch (Exception e) {</span>
+<span class="nc" id="L215">			System.out.println(&quot;Error writing to file&quot;);</span>
+		}
+		finally {
+<span class="nc bnc" id="L218" title="All 2 branches missed.">			if (scan != null)</span>
+<span class="nc" id="L219">				scan.close();</span>
+		}
+<span class="nc" id="L221">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>

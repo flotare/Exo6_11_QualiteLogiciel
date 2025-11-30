@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="fr"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BankAccount.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">bank-application</a> &gt; <a href="index.source.html" class="el_package">bankAccountApp</a> &gt; <span class="el_source">BankAccount.java</span></div><h1>BankAccount.java</h1><pre class="source lang-java linenums">/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package bankAccountApp;
+
+import java.io.FileInputStream;
+import java.io.IOException;
+import java.util.Scanner;
+
+import java.io.File;
+import java.io.FileWriter;
+
+
+
+/**
+ *
+ * @author jay
+ */
+public class BankAccount {
+
+	private Person accountHolder;
+<span class="pc" id="L24">	private double balance = 0;</span>
+	private String dateCreated;
+<span class="pc" id="L26">	private double withdrawLimit = 0;</span>
+	private boolean success;
+<span class="pc" id="L28">	private double initMoneyAmount = 0;</span>
+<span class="pc" id="L29">	private int accountNumber = 0;</span>
+<span class="pc" id="L30">	private double amountWithdrawn = 0;</span>
+
+<span class="fc" id="L32">	public BankAccount() {</span>
+		// Person Person = new Person();
+<span class="fc" id="L34">		initMoneyAmount = 0;</span>
+<span class="fc" id="L35">		this.withdrawLimit = 0;</span>
+<span class="fc" id="L36">		this.balance = 0;</span>
+<span class="fc" id="L37">		this.dateCreated = &quot;&quot;;</span>
+<span class="fc" id="L38">		this.accountHolder = null;</span>
+<span class="fc" id="L39">		this.accountNumber = 0;</span>
+<span class="fc" id="L40">	}</span>
+
+	/**
+	 * @return the accountHolder
+	 */
+<span class="nc" id="L45">	public BankAccount(double newInitMoneyAmount, double newWithdrawlimit, String newDateCreated, Person initHolder) {</span>
+
+<span class="nc" id="L47">		initMoneyAmount = newInitMoneyAmount;</span>
+<span class="nc" id="L48">		balance = newInitMoneyAmount;</span>
+<span class="nc" id="L49">		withdrawLimit = newWithdrawlimit;</span>
+<span class="nc" id="L50">		dateCreated = newDateCreated;</span>
+<span class="nc" id="L51">		accountNumber = 0;</span>
+<span class="nc" id="L52">		accountHolder = initHolder;</span>
+<span class="nc" id="L53">	}</span>
+
+<span class="fc" id="L55">	public BankAccount(int accountNumber, double balance, String dateCreated, Person accountHolder) {</span>
+<span class="fc" id="L56">		this.accountNumber = accountNumber;</span>
+<span class="fc" id="L57">		this.balance = balance;</span>
+<span class="fc" id="L58">		this.initMoneyAmount = balance;    // initial balance</span>
+<span class="fc" id="L59">		this.withdrawLimit = 0;            // on peut setter ensuite si besoin</span>
+<span class="fc" id="L60">		this.dateCreated = dateCreated;</span>
+<span class="fc" id="L61">		this.accountHolder = accountHolder;</span>
+<span class="fc" id="L62">		this.amountWithdrawn = 0;          // important pour la limite cumulative</span>
+<span class="fc" id="L63">	}</span>
+
+<span class="nc" id="L65">	public BankAccount(int accountNumber, double balance, String dateCreated, Person accountHolder, double withdrawLimit) {</span>
+<span class="nc" id="L66">		this.accountNumber = accountNumber;</span>
+<span class="nc" id="L67">		this.balance = balance;</span>
+<span class="nc" id="L68">		this.initMoneyAmount = balance;</span>
+<span class="nc" id="L69">		this.withdrawLimit = withdrawLimit;  // 🔹 important</span>
+<span class="nc" id="L70">		this.dateCreated = dateCreated;</span>
+<span class="nc" id="L71">		this.accountHolder = accountHolder;</span>
+<span class="nc" id="L72">		this.amountWithdrawn = 0;</span>
+<span class="nc" id="L73">	}</span>
+
+
+	public Person getAccountHolder() {
+		// accountHolder = acc.getAccountHolder(acc);
+
+<span class="nc" id="L79">		return accountHolder;</span>
+	}
+
+	/**
+	 * @param accountHolder the accountHolder to set
+	 */
+	public void setAccountHolder(Person accountHolder) {
+
+<span class="nc bnc" id="L87" title="All 2 branches missed.">		if (accountHolder != null) {</span>
+<span class="nc" id="L88">			this.accountHolder = accountHolder;</span>
+		}
+		// accountHolder = Person.getName() ;
+<span class="nc" id="L91">	}</span>
+
+	/**
+	 * @return the balance
+	 */
+	public double getBalance() {
+<span class="fc" id="L97">		return balance;</span>
+	}
+
+	/**
+	 * @param balance the balance to set
+	 */
+	private void setBalance(double balance) {
+
+<span class="nc" id="L105">		this.balance = balance;</span>
+<span class="nc" id="L106">	}</span>
+
+	/**
+	 * @return the dateCreated
+	 */
+	public String getDateCreated() {
+<span class="nc" id="L112">		return dateCreated;</span>
+	}
+
+	/**
+	 * @param dateCreated the dateCreated to set
+	 */
+	private void setDateCreated(String dateCreated) {
+<span class="nc" id="L119">		this.dateCreated = dateCreated;</span>
+<span class="nc" id="L120">	}</span>
+
+	/**
+	 * @return the withdrawLimit
+	 */
+	public double getWithdrawLimit() {
+<span class="nc" id="L126">		return withdrawLimit;</span>
+	}
+
+	/**
+	 * @param withdrawLimit the withdrawLimit to set
+	 */
+	public void setWithdrawLimit(double withdrawLimit) {
+<span class="fc" id="L133">		this.withdrawLimit = withdrawLimit;</span>
+<span class="fc" id="L134">	}</span>
+
+	public double getAmountWithdrawn() {
+<span class="fc" id="L137">		return amountWithdrawn;</span>
+	}
+	
+	public void depositMoney(double depositAmount) {
+<span class="fc bfc" id="L141" title="All 2 branches covered.">		if (depositAmount &gt;= 0) {</span>
+<span class="fc" id="L142">			balance = balance + depositAmount;</span>
+		}
+<span class="fc" id="L144">	}</span>
+
+	public boolean withdrawMoney(double withdrawAmount) {
+		// Refuse tout retrait négatif ou nul
+<span class="fc bfc" id="L148" title="All 2 branches covered.">		if (withdrawAmount &lt;= 0) {</span>
+<span class="fc" id="L149">			return false;</span>
+		}
+
+		// Vérifie que le retrait ne dépasse pas le solde
+<span class="fc bfc" id="L153" title="All 2 branches covered.">		if (withdrawAmount &gt; balance) {</span>
+<span class="fc" id="L154">			return false;</span>
+		}
+
+		// Vérifie que le retrait cumulatif ne dépasse pas la limite
+<span class="fc bfc" id="L158" title="All 2 branches covered.">		if (amountWithdrawn + withdrawAmount &gt; withdrawLimit) {</span>
+<span class="fc" id="L159">			return false;</span>
+		}
+
+		// Retrait autorisé
+<span class="fc" id="L163">		balance -= withdrawAmount;</span>
+<span class="fc" id="L164">		amountWithdrawn += withdrawAmount;</span>
+<span class="fc" id="L165">		return true;</span>
+	}
+	public void setAccountNumber(int accNumber) {
+<span class="nc" id="L168">		accountNumber = accNumber;</span>
+
+<span class="nc" id="L170">	}</span>
+
+	public int getAccountNumber() {
+
+<span class="nc" id="L174">		return accountNumber;</span>
+	}
+
+	public double getInitMoneyAmount() {
+<span class="nc" id="L178">		return initMoneyAmount;</span>
+	}
+
+	public int loadFromText(String filePath) {
+<span class="fc" id="L182">		int accountsLoaded = 0;</span>
+
+<span class="nc" id="L184">		try (Scanner fileScanner = new Scanner(new File(filePath))) {</span>
+<span class="nc bnc" id="L185" title="All 2 branches missed.">			while (fileScanner.hasNextLine()) {</span>
+<span class="nc" id="L186">				String line = fileScanner.nextLine();</span>
+<span class="nc" id="L187">				String[] tokens = line.split(&quot; &quot;);</span>
+
+<span class="nc bnc" id="L189" title="All 2 branches missed.">				if (tokens.length != 12) continue; // sécurité</span>
+
+<span class="nc" id="L191">				BankAccount tmpAccount = new BankAccount();</span>
+<span class="nc" id="L192">				tmpAccount.setAccountNumber(Integer.parseInt(tokens[0]));</span>
+<span class="nc" id="L193">				tmpAccount.setBalance(Double.parseDouble(tokens[1]));</span>
+<span class="nc" id="L194">				tmpAccount.setWithdrawLimit(Double.parseDouble(tokens[2]));</span>
+<span class="nc" id="L195">				tmpAccount.setDateCreated(tokens[3]);</span>
+
+<span class="nc" id="L197">				String name = tokens[4];</span>
+<span class="nc" id="L198">				char gender = tokens[5].charAt(0);</span>
+<span class="nc" id="L199">				int age = Integer.parseInt(tokens[6]);</span>
+<span class="nc" id="L200">				float weight = Float.parseFloat(tokens[7]);</span>
+<span class="nc" id="L201">				float height = Float.parseFloat(tokens[8]);</span>
+<span class="nc" id="L202">				String hairColor = tokens[9];</span>
+<span class="nc" id="L203">				String eyeColor = tokens[10];</span>
+<span class="nc" id="L204">				String email = tokens[11];</span>
+
+<span class="nc" id="L206">				String personStr = name + Person.DELIM + gender + Person.DELIM + age + Person.DELIM</span>
+						+ height + Person.DELIM + weight + Person.DELIM + hairColor + Person.DELIM
+						+ eyeColor + Person.DELIM + email;
+
+<span class="nc" id="L210">				tmpAccount.setAccountHolder(new Person(personStr));</span>
+
+<span class="nc" id="L212">				accountsLoaded++; // ✅ on incrémente pour chaque compte</span>
+<span class="nc" id="L213">			}</span>
+<span class="fc" id="L214">		} catch (Exception e) {</span>
+<span class="fc" id="L215">			System.out.println(&quot;Error reading file: &quot; + e.getMessage());</span>
+<span class="nc" id="L216">		}</span>
+
+<span class="fc" id="L218">		return accountsLoaded;</span>
+	}
+
+
+	public String toString() {
+
+<span class="nc" id="L224">		String bankInfo = &quot;Your Account number is &quot; + accountNumber + &quot; &quot; + &quot;Your Balance is: &quot; + balance + &quot; &quot;</span>
+				+ &quot;Date account created is: &quot; + dateCreated + &quot; &quot; + &quot;Withdraw limit is: &quot; + withdrawLimit + &quot; &quot;
+				+ &quot;Your account holder info is: &quot; + accountHolder;
+
+<span class="nc" id="L228">		return bankInfo;</span>
+	}
+
+	public String convertToText(BankAccount tmp) {
+
+<span class="nc" id="L233">		String AccountsInfo =  tmp.getAccountNumber() + Person.DELIM + tmp.getBalance() + Person.DELIM</span>
+<span class="nc" id="L234">				+ tmp.getWithdrawLimit() + Person.DELIM + tmp.getDateCreated() + Person.DELIM + tmp.getAccountHolder();</span>
+		// allAccountInfo += AccountsInfo;
+
+<span class="nc" id="L237">		return AccountsInfo;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.11.202310140853</span></div></body></html>
